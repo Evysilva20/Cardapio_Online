@@ -1,22 +1,16 @@
+html {
+  height: 100%;}
 * {
   list-style-type: none;
   text-decoration: none;}
 
 body {
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
   margin: 0;
-  background: radial-gradient(
-    circle at center,
-    #ddd2bb 0%, 
-    #e0b8b8 34%, 
-    #b5ded0 64%, 
-    #91b2c3 104% 
-  );
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-color: #e0e0e0;
 }
 
 ul, li, a {
@@ -56,7 +50,7 @@ h1 {
     font-size: 3.5em;
     text-align: center;
     margin-bottom: 40px;
-    color: #000;}
+    color: #1c2331;}
 
 .menu {
     margin: auto;
@@ -93,7 +87,7 @@ button {
     padding: 13px;
     font-size: 15px;
     font-weight: bold;
-    background-color: #444;
+    background-color: #1c2331;
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -111,6 +105,19 @@ main {
   flex-grow: 1;
 }    
 
+body {
+  background: radial-gradient(
+    circle at center,
+    #f2e8d3 0%, 
+    #e8d3d3 34%, 
+    #d3e8e1 64%, 
+    #d3e1e8 104% 
+  );
+  background-size: cover;
+  background-repeat: repeat;
+  background-color: #e0e0e0;
+}
+
 #background {
   position: fixed; 
   top: 0;
@@ -119,35 +126,39 @@ main {
   height: 100vh;
   overflow: hidden;
   user-select: none;
-  pointer-events: none; 
+  pointer-events: none;
   z-index: -1; 
 }
 
 #background > div {
-  --size: 3vw; 
-  --symbol: "✽";
+  --size: 2vw; 
+  --symbol: "✽"; 
 
   --pos_x: 0vw;
-  --duration_move: 7s;
+  --duration_move: 3s;
   --delay_move: 0s;
 
   position: absolute;
   top: 0;
   left: 0;
-  font-size: clamp(15px, var(--size), 80px);
+  font-size: clamp(1vh, var(--size), 2.5vh);
   transform-origin: center top;
   animation: move var(--duration_move) var(--delay_move) linear infinite normal both;
+  
+  color: unset; 
+  opacity: 0.9; 
 }
 
 #background span {
   display: block;
   position: relative;
   transform-origin: center;
+  animation: sway 2s ease-in-out infinite alternate;
 }
 
 #background span:after {
   content: var(--symbol);
-  line-height: 1.2;
+  line-height: 2.5;
   position: relative;
   display: block;
 }
@@ -161,41 +172,39 @@ main {
   }
 }
 
-#background > div:nth-child(23n + 1) { --symbol: "🍕"; }
-#background > div:nth-child(23n + 2) { --symbol: "🍔"; }
-#background > div:nth-child(23n + 3) { --symbol: "🙂"; }
-#background > div:nth-child(23n + 4) { --symbol: "🥖"; }
-#background > div:nth-child(23n + 5) { --symbol: "🙂"; }
-#background > div:nth-child(23n + 6) { --symbol: "🥩"; }
-#background > div:nth-child(23n + 7) { --symbol: "🍨"; }
-#background > div:nth-child(23n + 8) { --symbol: "🥤"; }
-#background > div:nth-child(23n + 9) { --symbol: "🍰"; }
-#background > div:nth-child(23n + 10) { --symbol: "🍸"; }
-#background > div:nth-child(23n + 11) { --symbol: "🥗"; }
-#background > div:nth-child(23n + 12) { --symbol: "🍋"; }
-#background > div:nth-child(23n + 13) { --symbol: "🍕"; }
-#background > div:nth-child(23n + 14) { --symbol: "🍝"; }
-#background > div:nth-child(23n + 15) { --symbol: "🥤"; }
-#background > div:nth-child(23n + 16) { --symbol: "🥖"; }
-#background > div:nth-child(23n + 17) { --symbol: "🙂"; }
-#background > div:nth-child(23n + 18) { --symbol: "🍻"; }
-#background > div:nth-child(23n + 19) { --symbol: "🥐"; }
-#background > div:nth-child(23n + 20) { --symbol: "🍋"; }
-#background > div:nth-child(23n + 21) { --symbol: "🍱"; }
-#background > div:nth-child(23n + 22) { --symbol: "🍝"; }
-#background > div:nth-child(23n + 23) { --symbol: "🥗"; }
-#background > div:nth-child(23n + 24) { --symbol: "🍰"; }
-#background > div:nth-child(23n + 25) { --symbol: "🥤"; }
-#background > div:nth-child(23n + 26) { --symbol: "🥩"; }
-#background > div:nth-child(23n + 27) { --symbol: "🍕"; }
-#background > div:nth-child(23n + 28) { --symbol: "🍱"; }
-#background > div:nth-child(23n + 29) { --symbol: "🥤"; }
-#background > div:nth-child(23n + 30) { --symbol: "🍋"; }
-#background > div:nth-child(23n + 31) { --symbol: "🍨"; }
+@keyframes sway {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
 
-#background > div:nth-child(21n + 1) { --pos_x: 5vw; }
-#background > div:nth-child(21n + 2) { --pos_x: 10vw; }
-#background > div:nth-child(21n + 3) { --pos_x: 15vw; }
+#background > div:nth-child(23n + 1) { --symbol: "🍝"; } 
+#background > div:nth-child(23n + 2) { --symbol: "🍕"; } 
+#background > div:nth-child(23n + 3) { --symbol: "🍔"; } 
+#background > div:nth-child(23n + 4) { --symbol: "🥖"; } 
+#background > div:nth-child(23n + 5) { --symbol: "🥩"; } 
+#background > div:nth-child(23n + 6) { --symbol: "🍨"; } 
+#background > div:nth-child(23n + 7) { --symbol: "🥤"; } 
+#background > div:nth-child(23n + 8) { --symbol: "🍰"; } 
+#background > div:nth-child(23n + 9) { --symbol: "🍰"; } 
+#background > div:nth-child(23n + 10) { --symbol: "🥗"; } 
+#background > div:nth-child(23n + 11) { --symbol: "🍋"; } 
+#background > div:nth-child(23n + 12) { --symbol: "🧀"; }
+#background > div:nth-child(23n + 13) { --symbol: "🥗"; }
+#background > div:nth-child(23n + 14) { --symbol: "😋"; }
+#background > div:nth-child(23n + 15) { --symbol: "🍕"; }
+#background > div:nth-child(23n + 16) { --symbol: "🍝"; }
+#background > div:nth-child(23n + 17) { --symbol: "🍷"; }
+#background > div:nth-child(23n + 18) { --symbol: "🥖"; }
+#background > div:nth-child(23n + 19) { --symbol: "🍺"; }
+#background > div:nth-child(23n + 20) { --symbol: "🍑"; }
+#background > div:nth-child(23n + 21) { --symbol: "🍎"; }
+#background > div:nth-child(23n + 22) { --symbol: "🥤"; }
+#background > div:nth-child(23n + 23) { --symbol: "🍉"; }
+
+#background > div:nth-child(21n + 1) { --pos_x: 6vw; }
+#background > div:nth-child(21n + 2) { --pos_x: 9vw; }
+#background > div:nth-child(21n + 3) { --pos_x: 7vw; }
+
 #background > div:nth-child(21n + 4) { --pos_x: 20vw; }
 #background > div:nth-child(21n + 5) { --pos_x: 25vw; }
 #background > div:nth-child(21n + 6) { --pos_x: 30vw; }
@@ -214,27 +223,28 @@ main {
 #background > div:nth-child(21n + 19) { --pos_x: 95vw; }
 #background > div:nth-child(21n + 20) { --pos_x: 100vw; }
 
-#background > div:nth-child(8n + 1) { --delay_move: -4s; }
+#background > div:nth-child(8n + 1) { --delay_move: -6s; }
 #background > div:nth-child(8n + 2) { --delay_move: -5s; }
 #background > div:nth-child(8n + 3) { --delay_move: -6s; }
-#background > div:nth-child(8n + 4) { --delay_move: -1s; }
-#background > div:nth-child(8n + 5) { --delay_move: -2s; }
-#background > div:nth-child(8n + 6) { --delay_move: -3s; }
+#background > div:nth-child(8n + 4) { --delay_move: -5s; }
+#background > div:nth-child(8n + 5) { --delay_move: -6s; }
+#background > div:nth-child(8n + 6) { --delay_move: -5s; }
 #background > div:nth-child(8n + 7) { --delay_move: -7s; }
 
-#background > div:nth-child(9n + 1) { --duration_move: 7.5s; }
-#background > div:nth-child(9n + 2) { --duration_move: 8s; }
-#background > div:nth-child(9n + 3) { --duration_move: 8.5s; }
-#background > div:nth-child(9n + 4) { --duration_move: 9s; }
-#background > div:nth-child(9n + 5) { --duration_move: 5.5s; }
+#background > div:nth-child(9n + 1) { --duration_move: 6s; }
+#background > div:nth-child(9n + 2) { --duration_move: 7s; }
+#background > div:nth-child(9n + 3) { --duration_move: 5s; }
+#background > div:nth-child(9n + 4) { --duration_move: 4s; }
+#background > div:nth-child(9n + 5) { --duration_move: 6s; }
 #background > div:nth-child(9n + 6) { --duration_move: 6s; }
-#background > div:nth-child(9n + 7) { --duration_move: 6.5s; }
-#background > div:nth-child(9n + 8) { --duration_move: 7.8s; }
+#background > div:nth-child(9n + 7) { --duration_move: 5s; }
+#background > div:nth-child(9n + 8) { --duration_move: 7s; }
 
-#background > div:nth-child(5n + 1) { --size: 3vw; }
-#background > div:nth-child(5n + 2) { --size: 3vw; }
-#background > div:nth-child(5n + 3) { --size: 3vw; }
-#background > div:nth-child(5n + 4) { --size: 3vw; }
+#background > div:nth-child(5n + 1) { --size: 5vh; }
+#background > div:nth-child(5n + 2) { --size: 5vh; }
+#background > div:nth-child(5n + 3) { --size: 5vh; }
+#background > div:nth-child(5n + 4) { --size: 5vh; }
+#background > div:nth-child(5n + 5) { --size: 5vh; }
 
 footer {
     margin-top: 60px;
@@ -296,6 +306,10 @@ footer {
 /*RESPONSIVIDADE CELULARES*/
 @media (min-width: 320px) and (max-width: 780px) {
 
+  body {
+    height: 100vh;
+    width: 100%;
+  }
   ul, li, a {
     font-size: 1rem;
   }
@@ -383,7 +397,7 @@ footer {
     }
 
     footer {
-      width:100%;
+      width: 100%;
       font-size: 14px;
     }
     .social-icones {
@@ -394,6 +408,10 @@ footer {
 /*RESPONSIVIDADE TABLETS*/
 @media (min-width: 768px) and (max-width: 1024px) {
 
+  body {
+    height: 100vh;
+    width: 100%;
+  }
   ul, li, a {
     font-size: 1.3rem;
   }
@@ -451,6 +469,10 @@ footer {
 
 /*RESPONSIVIDADE DESKTOP*/
 @media (min-width: 1024px) and (max-width: 1980px) {
+  body {
+  height: 100vh;
+  width: 100%;
+  }
   ul, li, a {
     font-size: 25px;
   }
